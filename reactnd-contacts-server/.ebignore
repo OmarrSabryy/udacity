@@ -1,0 +1,8 @@
+node_modules/
+www/
+.git/
+.elasticbeanstalk
+/*
+!.elasticbeanstalk/*.cfg.yml
+yarn-error.log
+app.zip
