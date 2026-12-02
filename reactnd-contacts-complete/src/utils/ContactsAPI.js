@@ -1,4 +1,4 @@
-const api = process.env.REACT_APP_CONTACTS_API_URL || 'http://reactnd-contacts-server-env.eba-pwt7pb2w.us-east-1.elasticbeanstalk.com/'
+const api = process.env.REACT_APP_CONTACTS_API_URL || 'http://reactnd-contacts-server-env.eba-pwt7pb2w.us-east-1.elasticbeanstalk.com'
 
 let token = localStorage.token
 
