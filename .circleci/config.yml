@@ -2,6 +2,9 @@
 # See: https://circleci.com/docs/reference/configuration-reference/
 version: 2.1
 
+orbs:
+  aws-cli: circleci/aws-cli@4.1.3
+
 executors:
   node:
     docker:
@@ -41,7 +44,29 @@ jobs:
           name: Build backend
           command: npm run backend:build
 
+      # Hand the built frontend to the deploy job.
+      - persist_to_workspace:
+          root: .
+          paths:
+            - reactnd-contacts-complete/build
+
+  deploy:
+    executor: node
+    steps:
+      - checkout
+      - attach_workspace:
+          at: .
+      # Requires AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY and AWS_DEFAULT_REGION
+      # set as project environment variables in CircleCI.
+      - aws-cli/setup
+      - run:
+          name: Deploy frontend to S3
+          command: npm run frontend:deploy
+
 workflows:
   build:
     jobs:
       - build
+      - deploy:
+          requires:
+            - build
