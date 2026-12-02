@@ -62,6 +62,17 @@ jobs:
           at: .
       # Requires AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY set as project
       # environment variables in CircleCI.
+      - run:
+          name: Check AWS credentials are set
+          command: |
+            missing=0
+            for v in AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY; do
+              if [ -z "${!v}" ]; then
+                echo "ERROR: $v is not set (or is empty) in CircleCI project settings."
+                missing=1
+              fi
+            done
+            exit $missing
       - aws-cli/setup:
           region: us-east-1
       - run:
